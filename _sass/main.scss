@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css?family=Niramit:300,300i,700');
+
+// reset some browser default styles
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+$danger: #fd5d93;
+
+//
+$body-bg: #1e1e2f;
+
+body {
+    font-family: 'K2D', sans-serif;
+    background: $body-bg;
+    letter-spacing: 1px;
+}
+
+// page container
+.container {
+    max-width: 650px;
+    margin: 50px auto;
+}
+
+// typography
+p {
+    font-weight: 300;
+    line-height: 1.5;
+    font-size: 14px;
+    opacity: .8;
+}

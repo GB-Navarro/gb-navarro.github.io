@@ -1,3 +1,8 @@
+// main.scss (em assets/css)
 ---
 ---
-@import "../../_sass/timeline.scss"; // Importa o SCSS da timeline
+
+@import url('https://fonts.googleapis.com/css?family=Niramit:300,300i,700');
+
+@import "base";
+@import "timeline";

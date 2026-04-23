@@ -20,13 +20,11 @@
        ═══════════════════════════════════════════════════════ -->
   <nav id="nav" role="navigation" aria-label="Navegação principal">
     <div class="nav-inner">
-      <a class="nav-brand" href="#about">GN<span class="nav-brand-dot">.</span></a>
+      <a class="nav-brand" href="#academic">GN<span class="nav-brand-dot">.</span></a>
       <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-list" role="list">
-        <li><a class="nav-link" href="#about">About Me</a></li>
-        <li><a class="nav-link" href="#professional">Profissional</a></li>
         <li><a class="nav-link" href="#academic">Acadêmico</a></li>
       </ul>
     </div>
@@ -40,7 +38,7 @@
     <!-- ─────────────────────────────────────────────────────
          ABOUT ME
          ───────────────────────────────────────────────────── -->
-    <section id="about" class="page" aria-label="About Me">
+    <section id="about" class="page" aria-label="About Me" style="display:none">
       <div class="page-inner">
 
         <div class="hero">
@@ -113,7 +111,7 @@
     <!-- ─────────────────────────────────────────────────────
          PROFISSIONAL
          ───────────────────────────────────────────────────── -->
-    <section id="professional" class="page" aria-label="Profissional">
+    <section id="professional" class="page" aria-label="Profissional" style="display:none">
       <div class="page-inner">
 
         <div class="page-header">
@@ -240,35 +238,49 @@
                 Aprendizado por Reforço
               </h1>
               <p class="tcc-subtitle">Robustez a Ruído em Sistemas Dinâmicos Caóticos</p>
-              <a class="btn-proposal" href="academic/tcc/proposal/index.html">
-                Acessar Proposta
+              <a class="btn-proposal" href="proposta.pdf" target="_blank" rel="noopener noreferrer">
+                Proposta Completa (PDF)
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14m-7-7 7 7-7 7"/>
+                  <path d="M12 15V3m0 12-4-4m4 4 4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/>
                 </svg>
               </a>
             </div>
           </div>
 
           <div class="content-block">
-            <p class="block-title">Motivação</p>
+            <p class="block-title">Descrição da Proposta</p>
             <div class="prose-block">
               <p>
-                Em sistemas dinâmicos caóticos, uma única observação instantânea \(x_t\) pode ser
-                insuficiente para caracterizar o regime atual do sistema. Pequenas perturbações nas
-                condições iniciais geram trajetórias radicalmente distintas — e o ruído observacional
-                amplifica essa instabilidade de forma sistemática.
+                Este trabalho investiga o uso de <strong>descritores derivados de homologia persistente</strong>
+                como componente da representação de estado em agentes de <strong>aprendizado por reforço (RL)</strong>.
+                A hipótese central é que a estrutura topológica de uma janela temporal recente da trajetória
+                contém informação complementar à observação instantânea, tornando o agente mais robusto a
+                ruído observacional.
               </p>
               <p>
-                A limitação de representações <em>pontuais</em> de estado é conhecida: sem contexto
-                temporal, o agente não consegue distinguir estados transitórios de estacionários, nem
-                regimes periódicos de caóticos. Ampliar a janela de contexto sem estrutura não resolve
-                o problema — a informação cresce, mas sem organização.
+                A proposta parte de uma limitação conhecida das representações de estado em RL
+                <span class="ref-inline">(Lesort et al., 2018)</span>: em sistemas dinâmicos caóticos,
+                uma única observação \(x_t\) pode ser insuficiente para caracterizar o regime atual do
+                sistema. Em vez de simplesmente ampliar o contexto com uma janela bruta de observações,
+                propõe-se extrair um <strong>descritor estrutural</strong> — a <em>persistence image</em>
+                — capaz de resumir propriedades topológicas da trajetória recente de forma estável e compacta.
+              </p>
+              <p>A representação de estado investigada é da forma:</p>
+              <div class="math-display">
+                $$s_t = \bigl[x_t,\;\operatorname{PI}(x_{t-w:t})\bigr]$$
+              </div>
+              <p>
+                onde \(x_t = (q_t,\,\dot{q}_t)\) é a observação instantânea do sistema, \(x_{t-w:t}\)
+                é a janela de observações recentes, e \(\operatorname{PI}(\cdot)\) é um mapeamento que
+                extrai uma <em>persistence image</em>: vetor de dimensão fixa \(n^2\) derivado da
+                homologia persistente da nuvem de pontos induzida pela trajetória recente via embedding
+                por atraso (Takens).
               </p>
               <p>
-                A proposta deste trabalho é usar a <strong>topologia</strong> como princípio
-                organizador: extrair da janela temporal recente um descritor estrutural — a
-                <em>persistence image</em> — que captura propriedades geométricas da trajetória
-                de forma compacta, estável e diretamente integrável a redes neurais.
+                O trabalho é delimitado a um <strong>pipeline topológico fixo e justificado</strong>,
+                a um <strong>único ambiente de controle com dinâmica caótica</strong> (oscilador de
+                Duffing forçado) e a um <strong>algoritmo de RL consolidado</strong>
+                (Soft Actor-Critic), de modo a permitir um controle experimental mais rigoroso.
               </p>
             </div>
           </div>
@@ -286,57 +298,230 @@
           </div>
 
           <div class="content-block">
-            <p class="block-title">Representação proposta</p>
-            <div class="prose-block">
-              <p>A representação de estado investigada é da forma:</p>
-              <div class="math-display">
-                $$s_t = \left[x_t,\; \mathrm{PI}(x_{t-w:t})\right]$$
+            <p class="block-title">Hipóteses</p>
+            <div class="hyp-list">
+              <div class="hyp-card">
+                <span class="hyp-label">H1 · Robustez a Ruído</span>
+                <p>Sob ruído gaussiano aditivo de desvio padrão \(\sigma > 0\), o agente com representação topológica (TDA) apresenta menor degradação de retorno acumulado em relação ao seu desempenho sem ruído, comparado aos baselines B1, B2 e B3.</p>
               </div>
-              <p>
-                onde \(x_t = (q_t, \dot{q}_t)\) é a observação instantânea do sistema e
-                \(\mathrm{PI}(\cdot)\) é uma <em>persistence image</em> — vetor de dimensão fixa
-                \(n^2\) derivado da homologia persistente da nuvem de pontos gerada pela trajetória
-                recente via embedding por atraso (Takens).
-              </p>
-              <p>
-                Persistence images são teoricamente estáveis a pequenas perturbações dos dados de
-                entrada, diferenciáveis e de dimensão fixa — o que as torna diretamente integráveis
-                como entrada de redes neurais sem adaptações arquiteturais.
-              </p>
+              <div class="hyp-card">
+                <span class="hyp-label">H2 · Discriminação entre Regimes</span>
+                <p>A <em>persistence image</em> varia de forma mais discriminativa entre os regimes dinâmicos do Duffing (caótico e periódico) do que as estatísticas descritivas do baseline B3, verificável por análise de separabilidade via t-SNE ou UMAP, antes do treinamento de RL.</p>
+              </div>
+              <div class="hyp-card">
+                <span class="hyp-label">H3 · Ganho Topológico além do Contexto</span>
+                <p>O ganho de robustez do agente TDA não é explicado apenas pelo aumento da janela de contexto: o baseline B2, que utiliza a mesma janela sem extração topológica, apresentará desempenho inferior ao agente TDA sob ruído.</p>
+              </div>
             </div>
           </div>
 
           <div class="content-block">
-            <p class="block-title">Pipeline & Metodologia</p>
+            <p class="block-title">Ambiente — Oscilador de Duffing Forçado</p>
+            <div class="prose-block">
+              <p>
+                O ambiente de controle é o oscilador de Duffing forçado, sistema dinâmico não
+                linear com transições ricas entre regimes periódico e caótico, amplamente utilizado
+                como <em>benchmark</em> em controle não linear
+                <span class="ref-inline">(Recht, 2019)</span>:
+              </p>
+              <div class="math-display">
+                $$\ddot{q} + \delta\dot{q} + \alpha q + \beta q^3 = \gamma\cos(\omega t)$$
+              </div>
+              <p>
+                O ambiente será implementado em Python com integração numérica por Runge-Kutta (RK4)
+                e interface compatível com Gymnasium.
+              </p>
+            </div>
+            <div class="env-table-wrap">
+              <table class="env-table">
+                <thead>
+                  <tr><th>Elemento</th><th>Definição</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Observação</td>
+                    <td>\(x_t = (q_t,\,\dot{q}_t)\), possivelmente corrompida por ruído gaussiano \(\mathcal{N}(0,\sigma^2)\)</td>
+                  </tr>
+                  <tr>
+                    <td>Ação</td>
+                    <td>Força de controle \(u_t \in \mathbb{R}\), aplicada aditivamente ao sistema</td>
+                  </tr>
+                  <tr>
+                    <td>Recompensa</td>
+                    <td>\(r_t = -\lVert x_t - x^* \rVert^2 - \lambda u_t^2\), penalizando desvio do estado alvo e custo de controle</td>
+                  </tr>
+                  <tr>
+                    <td>Episódio</td>
+                    <td>\(T\) passos de tempo com reinicialização aleatória do estado inicial</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <p class="block-title">Pipeline Topológico</p>
+            <div class="prose-block">
+              <p>
+                A partir da janela temporal \(x_{t-w:t}\), a <em>persistence image</em> é
+                construída em quatro etapas, fundamentadas no ferramental da Análise Topológica
+                de Dados <span class="ref-inline">(Chazal; Michel, 2021)</span>:
+              </p>
+            </div>
             <div class="method-steps">
               <div class="method-step">
                 <div class="step-num">01</div>
                 <div class="step-body">
-                  <h3>Pré-análise Exploratória</h3>
-                  <p>Verificação de estabilidade e discriminabilidade das persistence images em trajetórias do Duffing, antes do treinamento de qualquer agente. Seleção de hiperparâmetros do pipeline.</p>
+                  <h3>Embedding por Atraso (Takens)</h3>
+                  <p>A janela \(x_{t-w:t}\) é mapeada para uma nuvem de pontos em \(\mathbb{R}^d\) via embedding por atraso com parâmetros \((d,\tau)\) selecionados por critério de informação mútua sobre trajetórias sem ruído.</p>
                 </div>
               </div>
               <div class="method-step">
                 <div class="step-num">02</div>
                 <div class="step-body">
-                  <h3>Pipeline Topológico</h3>
-                  <p>Embedding por atraso (Takens) → Complexo de Vietoris-Rips → Homologia persistente \((H_0, H_1)\) → Persistence image em grade \(n \times n\) com kernel gaussiano.</p>
+                  <h3>Complexo de Vietoris-Rips</h3>
+                  <p>Construído sobre a nuvem de pontos com filtração por distância euclidiana, para valores crescentes do limiar \(\epsilon\), gerando uma sequência de complexos simpliciais aninhados.</p>
                 </div>
               </div>
               <div class="method-step">
                 <div class="step-num">03</div>
                 <div class="step-body">
-                  <h3>Treinamento & Avaliação</h3>
-                  <p>4 agentes SAC (proposto + 3 baselines), treinados sem ruído, avaliados com \(\sigma \in \{0,\; 0.01,\; 0.05,\; 0.10,\; 0.20\}\), com 5 seeds por configuração para análise estatística.</p>
+                  <h3>Homologia Persistente</h3>
+                  <p>Extração dos diagramas de persistência em dimensões \(H_0\) (componentes conexas) e \(H_1\) (ciclos de dimensão 1), registrando o surgimento e desaparecimento de estruturas topológicas ao longo da filtração.</p>
                 </div>
               </div>
               <div class="method-step">
                 <div class="step-num">04</div>
                 <div class="step-body">
-                  <h3>Análise Comparativa</h3>
-                  <p>Degradação de retorno acumulado em função de \(\sigma\), intervalos de confiança, e custo computacional por passo de tempo para cada representação.</p>
+                  <h3>Persistence Image</h3>
+                  <p>Vetorização do diagrama de persistência em uma grade \(n \times n\) com kernel gaussiano, produzindo um vetor de dimensão fixa \(n^2\), diferenciável e teoricamente estável a pequenas perturbações dos dados de entrada.</p>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <p class="block-title">Representação de Estado e Baselines</p>
+            <div class="prose-block">
+              <p>
+                Quatro agentes serão treinados com o mesmo algoritmo — Soft Actor-Critic
+                <span class="ref-inline">(Haarnoja et al., 2019)</span> —, variando apenas a
+                representação de estado:
+              </p>
+            </div>
+            <div class="baselines-wrap">
+              <table class="baselines-table">
+                <thead>
+                  <tr><th>Agente</th><th>Representação</th><th>Motivação</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>B1 · Pontual</strong></td>
+                    <td>\(s_t = x_t\)</td>
+                    <td>Referência mínima; observação instantânea sem contexto temporal</td>
+                  </tr>
+                  <tr>
+                    <td><strong>B2 · Janela Bruta</strong></td>
+                    <td>\(s_t = [x_t,\,x_{t-w:t}]\)</td>
+                    <td>Isola o efeito do contexto temporal, sem extração estrutural</td>
+                  </tr>
+                  <tr>
+                    <td><strong>B3 · Estatísticas</strong></td>
+                    <td>\(s_t = [x_t,\,\mu,\,\sigma^2,\,\hat{\rho}]\)</td>
+                    <td>Isola o efeito da topologia frente a estatísticas descritivas simples</td>
+                  </tr>
+                  <tr class="row-tda">
+                    <td><strong>Proposto · TDA</strong></td>
+                    <td>\(s_t = [x_t,\,\operatorname{PI}(x_{t-w:t})]\)</td>
+                    <td>Representação topológica via <em>persistence image</em></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <p class="block-title">Metodologia</p>
+            <div class="method-steps">
+              <div class="method-step">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                  <h3>Pré-análise da Representação Topológica</h3>
+                  <p>Análise exploratória das <em>persistence images</em> geradas a partir de trajetórias do Duffing: estabilidade sob ruído, separabilidade entre regimes caótico e periódico (t-SNE, UMAP) e seleção dos hiperparâmetros \((w,\,d,\,\tau,\,n)\) do pipeline.</p>
+                </div>
+              </div>
+              <div class="method-step">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                  <h3>Treinamento dos Agentes</h3>
+                  <p>Agentes treinados <em>sem ruído</em> e avaliados com níveis crescentes \(\sigma \in \{0,\;0.01,\;0.05,\;0.10,\;0.20\}\). Cinco seeds por configuração para análise estatística com intervalo de confiança. Métrica principal: retorno acumulado médio por episódio em função de \(\sigma\).</p>
+                </div>
+              </div>
+              <div class="method-step">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                  <h3>Análise de Custo Computacional</h3>
+                  <p>Medição e reporte do tempo médio de cálculo da representação por passo de tempo para cada agente, discutindo o trade-off entre qualidade informacional da representação e viabilidade em tempo real.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <p class="block-title">Roadmap</p>
+            <div class="roadmap-wrap">
+              <table class="roadmap-table">
+                <thead>
+                  <tr><th>Período</th><th>Atividade</th><th>Entregável</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Abr 2026</td>
+                    <td>Revisão bibliográfica: fundamentos de RL, TDA aplicada a séries temporais e trabalhos em TDA + RL</td>
+                    <td>Fichamento e lista de referências</td>
+                  </tr>
+                  <tr>
+                    <td>Mai 2026</td>
+                    <td>Implementação do ambiente Duffing em Gymnasium (RK4) e do pipeline topológico completo</td>
+                    <td>Ambiente e pipeline com testes de validação</td>
+                  </tr>
+                  <tr>
+                    <td>Jun 2026</td>
+                    <td>Pré-análise das <em>persistence images</em>: estabilidade sob ruído, separabilidade entre regimes, seleção de hiperparâmetros</td>
+                    <td>Relatório com visualizações (t-SNE/UMAP)</td>
+                  </tr>
+                  <tr>
+                    <td>Jul 2026</td>
+                    <td>Integração das representações ao SAC; treinamento dos quatro agentes sem ruído; validação de convergência</td>
+                    <td>Agentes treinados e curvas de aprendizado</td>
+                  </tr>
+                  <tr>
+                    <td>Ago 2026</td>
+                    <td>Experimentos comparativos: avaliação com múltiplos níveis de ruído, 5 seeds por configuração; medição de custo computacional</td>
+                    <td>Tabelas e gráficos com intervalos de confiança</td>
+                  </tr>
+                  <tr>
+                    <td>Set 2026</td>
+                    <td>Análise estatística dos resultados; escrita dos capítulos de metodologia e resultados</td>
+                    <td>Rascunho dos capítulos centrais</td>
+                  </tr>
+                  <tr>
+                    <td>Out 2026</td>
+                    <td>Escrita completa do TCC: introdução, revisão bibliográfica, discussão e conclusão</td>
+                    <td>Primeira versão completa do TCC</td>
+                  </tr>
+                  <tr>
+                    <td>Nov 2026</td>
+                    <td>Revisão com orientador, ajustes finais e preparação dos slides de apresentação</td>
+                    <td>Versão final submetida e slides prontos</td>
+                  </tr>
+                  <tr>
+                    <td>Dez 2026</td>
+                    <td>Apresentação final</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
@@ -344,17 +529,34 @@
             <div class="proposal-cta">
               <h2>Proposta Completa</h2>
               <p>
-                A proposta formal do TCC — com definições, hipóteses, metodologia experimental
-                detalhada, baselines e resultados esperados — está disponível como uma
-                apresentação interativa em formato de slides.
+                O documento formal da proposta — com definições detalhadas, hipóteses, metodologia
+                experimental completa, baselines e resultados esperados — está disponível em PDF.
               </p>
-              <a class="btn-proposal" href="academic/tcc/proposal/index.html">
-                Ver Proposta em Slides
+              <a class="btn-proposal" href="proposta.pdf" target="_blank" rel="noopener noreferrer">
+                Baixar Proposta em PDF
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14m-7-7 7 7-7 7"/>
+                  <path d="M12 15V3m0 12-4-4m4 4 4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/>
                 </svg>
               </a>
             </div>
+          </div>
+
+          <div class="content-block">
+            <p class="block-title">Referências Bibliográficas</p>
+            <ol class="references-list">
+              <li>
+                CHAZAL, Frédéric; MICHEL, Bertrand. <strong>An introduction to Topological Data Analysis: fundamental and practical aspects for data scientists.</strong> <em>arXiv preprint arXiv:1710.04019</em>, 2021.
+              </li>
+              <li>
+                HAARNOJA, Tuomas; ZHOU, Aurick; HARTIKAINEN, Kristian; TUCKER, George; HA, Sehoon; TAN, Jie; KUMAR, Vikash; ZHU, Henry; GUPTA, Abhishek; ABBEEL, Pieter; LEVINE, Sergey. <strong>Soft Actor-Critic Algorithms and Applications.</strong> <em>arXiv preprint arXiv:1812.05905</em>, 2019.
+              </li>
+              <li>
+                LESORT, Timothée; DÍAZ-RODRÍGUEZ, Natalia; GOUDOU, Jean-François; FILLIAT, David. <strong>State Representation Learning for Control: An Overview.</strong> <em>arXiv preprint arXiv:1802.04181</em>, 2018.
+              </li>
+              <li>
+                RECHT, Benjamin. <strong>A Tour of Reinforcement Learning: The View from Continuous Control.</strong> <em>Annual Review of Control, Robotics, and Autonomous Systems</em>, v. 2, p. 253–279, 2019. DOI: 10.1146/annurev-control-053018-023825.
+              </li>
+            </ol>
           </div>
 
         </div><!-- /sub-tcc -->

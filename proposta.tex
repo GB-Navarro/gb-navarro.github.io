@@ -1,0 +1,485 @@
+\documentclass[12pt, a4paper]{article}
+
+% -----------------------------------------------------------------------
+% Pacotes
+% -----------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+
+\usepackage[
+  top=3cm, bottom=2.5cm,
+  left=3cm, right=2.5cm
+]{geometry}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+% -----------------------------------------------------------------------
+% Tipografia e espaçamento
+% -----------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\baselinestretch}{1.3}
+
+\definecolor{accent}{RGB}{30, 80, 160}
+
+\titleformat{\section}
+  {\large\bfseries\color{accent}}
+  {\thesection.}{0.6em}{}[\vspace{2pt}\hrule\vspace{4pt}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {\thesubsection.}{0.6em}{}
+
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% -----------------------------------------------------------------------
+% Macros auxiliares
+% -----------------------------------------------------------------------
+\newcommand{\PI}{\operatorname{PI}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+% -----------------------------------------------------------------------
+% Documento
+% -----------------------------------------------------------------------
+\begin{document}
+
+% -----------------------------------------------------------------------
+% Capa
+% -----------------------------------------------------------------------
+\begin{titlepage}
+    \centering
+
+    \vspace*{1.8cm}
+
+    {\Large \textbf{Universidade de São Paulo}\par}
+    \vspace{0.3cm}
+    {\large Instituto de Matemática e Estatística\par}
+    \vspace{0.2cm}
+    {\large Bacharelado em Ciência da Computação\par}
+
+    \vspace{2.2cm}
+
+    {\Large\bfseries Proposta de Trabalho de Conclusão de Curso\par}
+
+    \vspace{1.2cm}
+    \rule{0.85\linewidth}{0.6pt}
+    \vspace{0.9cm}
+
+    {\LARGE\bfseries\color{accent}
+        Descritores de Homologia Persistente como \\[6pt]
+        Representação de Estado em \\[6pt]
+        Aprendizado por Reforço
+        \par
+    }
+
+    \vspace{0.9cm}
+    \rule{0.85\linewidth}{0.6pt}
+
+    \vfill
+
+    {\large Gabriel da Silva Navarro\par}
+
+    \vspace{1.5cm}
+
+    {\large São Paulo\par}
+    {\large \the\year\par}
+
+\end{titlepage}
+
+% -----------------------------------------------------------------------
+% Sumário
+% -----------------------------------------------------------------------
+\tableofcontents
+\newpage
+
+% -----------------------------------------------------------------------
+\section{Descrição da Proposta}
+% -----------------------------------------------------------------------
+
+Este trabalho investiga o uso de \textbf{descritores derivados de homologia
+persistente} como componente da representação de estado em agentes de
+\textbf{aprendizado por reforço (RL)}. A hipótese central é que a estrutura
+topológica de uma janela temporal recente da trajetória contém informação
+complementar à observação instantânea, tornando o agente mais robusto a ruído
+observacional.
+
+A proposta parte da limitação conhecida de representações pontuais de estado:
+em sistemas dinâmicos caóticos, uma única observação $x_t$ pode ser insuficiente
+para caracterizar o regime atual do sistema. Em vez de simplesmente ampliar o
+contexto com uma janela bruta de observações, este trabalho propõe extrair dessa
+janela um \textbf{descritor estrutural}, a \emph{persistence image}, capaz de
+resumir propriedades topológicas da trajetória recente de forma estável e
+compacta.
+
+A representação de estado investigada é da forma:
+\begin{equation}
+  s_t = \bigl[x_t,\;\PI(x_{t-w:t})\bigr]
+  \label{eq:state}
+\end{equation}
+onde $x_t = (q_t,\,\dot{q}_t)$ é a observação instantânea do sistema,
+$x_{t-w:t}$ é a janela de observações recentes entre os instantes $t-w$ e $t$,
+e $\PI(\cdot)$ é um mapeamento que extrai, dessa janela, uma \emph{persistence
+image}: vetor de dimensão fixa derivado da homologia persistente da nuvem de
+pontos induzida pela trajetória recente.
+
+O trabalho é delimitado a um \textbf{pipeline topológico fixo e justificado}, a
+um \textbf{único ambiente de controle com dinâmica caótica} (oscilador de
+Duffing forçado) e a um \textbf{algoritmo de RL consolidado} (Soft
+Actor-Critic), de modo a permitir um controle experimental mais rigoroso.
+
+% -----------------------------------------------------------------------
+\section{Definições}
+% -----------------------------------------------------------------------
+
+\begin{description}[labelwidth=0pt, leftmargin=0pt, style=nextline,
+                    itemsep=6pt]
+
+  \item[\textbf{Aprendizado por reforço (RL)}]
+    Paradigma de aprendizado de máquina no qual um agente interage com um
+    ambiente ao longo do tempo, observa estados, escolhe ações e recebe
+    recompensas escalares. O objetivo do agente é aprender uma política de
+    decisão que maximize o retorno acumulado esperado.
+
+  \item[\textbf{Estado}]
+    Representação da informação disponível ao agente em um dado instante, usada
+    como base para a escolha de ações. Neste trabalho, o interesse está em
+    representações que incorporam não apenas a observação instantânea, mas
+    também informação estrutural sobre a dinâmica recente do sistema.
+
+  \item[\textbf{Trajetória}]
+    Sequência temporal de observações geradas pela evolução do sistema dinâmico.
+    Em sistemas caóticos, a trajetória recente pode conter informações sobre o
+    regime atual que não são visíveis em uma única observação pontual.
+
+  \item[\textbf{Janela temporal}]
+    Subconjunto consecutivo da trajetória contendo as $w$ observações mais
+    recentes do sistema. Neste trabalho, a janela é a base para extração dos
+    descritores topológicos.
+
+  \item[\textbf{Topological Data Analysis (TDA)}]
+    Conjunto de métodos que extrai informações estruturais e multiescala de
+    dados com base em conceitos da topologia algébrica. Neste trabalho, a TDA é
+    utilizada para construir representações mais informativas da dinâmica recente
+    do sistema.
+
+  \item[\textbf{Homologia persistente}]
+    Ferramenta da TDA que identifica e quantifica estruturas topológicas, como
+    componentes conexas e ciclos, que persistem em diferentes escalas dos dados.
+    Produz como saída um \emph{diagrama de persistência}, que registra o
+    surgimento e desaparecimento dessas estruturas ao longo de uma filtração.
+
+  \item[\textbf{Persistence image}]
+    Vetorização de um diagrama de persistência obtida por discretização em uma
+    grade $n \times n$ com suavização por kernel gaussiano. Produz um vetor de
+    dimensão fixa $n^2$, diferenciável e teoricamente estável a pequenas
+    perturbações dos dados de entrada.
+
+  \item[\textbf{Embedding por atraso (Takens)}]
+    Técnica que reconstrói a dinâmica de um sistema a partir de uma única
+    variável observada, construindo vetores da forma
+    $(x_t,\,x_{t-\tau},\,x_{t-2\tau},\,\ldots)$ com parâmetros de dimensão $d$
+    e atraso $\tau$. A janela temporal é mapeada para uma nuvem de pontos em
+    $\mathbb{R}^d$ por esse procedimento.
+
+  \item[\textbf{Complexo de Vietoris-Rips}]
+    Construção simplicial que conecta pontos de uma nuvem cuja distância mútua é
+    menor que um limiar $\epsilon$ variável. A variação de $\epsilon$ define a
+    filtração usada no cálculo da homologia persistente.
+
+  \item[\textbf{Oscilador de Duffing}]
+    Sistema dinâmico não linear de segunda ordem descrito por
+    $\ddot{q} + \delta\dot{q} + \alpha q + \beta q^3 = \gamma\cos(\omega t)$,
+    cujo comportamento transita entre regimes periódico e caótico conforme os
+    parâmetros. É amplamente utilizado como \emph{benchmark} em controle não
+    linear.
+
+  \item[\textbf{Soft Actor-Critic (SAC)}]
+    Algoritmo de RL de política estocástica para espaços de ação contínuos,
+    baseado no princípio de maximização de entropia. Apresenta boa estabilidade
+    de treinamento e desempenho competitivo em tarefas de controle contínuo.
+
+  \item[\textbf{Robustez a ruído}]
+    Capacidade do agente de manter desempenho satisfatório quando as observações
+    do ambiente são perturbadas por ruído aditivo. Neste trabalho, é o eixo
+    principal de avaliação comparativa entre representações de estado.
+
+\end{description}
+
+% -----------------------------------------------------------------------
+\section{Problema de Pesquisa}
+% -----------------------------------------------------------------------
+
+\begin{quote}
+  \textbf{A incorporação de \emph{persistence images} de janelas temporais à
+  representação de estado produz agentes de RL com maior robustez a ruído
+  observacional do que representações baseadas em observação pontual ou em
+  estatísticas descritivas da mesma janela, no contexto de controle do
+  oscilador de Duffing?}
+\end{quote}
+
+% -----------------------------------------------------------------------
+\section{Hipóteses}
+% -----------------------------------------------------------------------
+
+\textbf{H1. Robustez a ruído.}
+Sob ruído gaussiano aditivo de desvio padrão $\sigma > 0$, o agente com
+representação topológica (TDA) apresenta menor degradação de retorno acumulado
+em relação ao seu desempenho sem ruído, comparado aos baselines B1, B2 e B3.
+
+\textbf{H2. Discriminação entre regimes.}
+A \emph{persistence image} varia de forma mais discriminativa entre os regimes
+dinâmicos do Duffing (caótico e periódico) do que as estatísticas descritivas
+utilizadas no baseline B3, verificável por análise de separabilidade das
+representações via t-SNE ou UMAP, antes do treinamento de RL.
+
+\textbf{H3. Ganho topológico além do contexto.}
+O ganho de robustez do agente TDA não é explicado apenas pelo aumento da janela
+de contexto: o baseline B2, que utiliza a mesma janela sem extração topológica,
+apresentará desempenho inferior ao agente TDA sob ruído.
+
+% -----------------------------------------------------------------------
+\section{Objetivos Específicos}
+% -----------------------------------------------------------------------
+
+\begin{itemize}[itemsep=4pt]
+  \item Estudar os fundamentos de TDA aplicados a séries temporais, com ênfase
+    em homologia persistente e \emph{persistence images}.
+  \item Implementar o pipeline topológico completo: embedding por atraso,
+    complexo de Vietoris-Rips, homologia persistente e \emph{persistence image}.
+  \item Realizar uma pré-análise exploratória das \emph{persistence images}
+    geradas a partir de trajetórias do Duffing, avaliando sua estabilidade sob
+    ruído e capacidade de discriminação entre regimes antes do treinamento de RL.
+  \item Integrar os descritores topológicos ao estado do agente SAC e treinar os
+    quatro agentes (proposto e três baselines) sob protocolo experimental
+    controlado.
+  \item Comparar o desempenho dos agentes sob diferentes níveis de ruído
+    observacional, com análise estatística baseada em múltiplas seeds.
+  \item Medir e reportar o custo computacional por passo de tempo de cada
+    representação, discutindo o trade-off entre informatividade e viabilidade
+    prática.
+\end{itemize}
+
+% -----------------------------------------------------------------------
+\section{Tarefa de RL e Ambiente}
+% -----------------------------------------------------------------------
+
+\subsection{Oscilador de Duffing Forçado}
+
+O ambiente de controle é o oscilador de Duffing forçado, descrito por:
+\begin{equation}
+  \ddot{q} + \delta\dot{q} + \alpha q + \beta q^3 = \gamma\cos(\omega t)
+  \label{eq:duffing}
+\end{equation}
+
+O ambiente será implementado em Python com integração numérica por Runge-Kutta
+(RK4) e interface compatível com Gymnasium.
+
+\begin{table}[h!]
+  \centering
+  \caption{Definição da tarefa de RL no oscilador de Duffing.}
+  \label{tab:rl_task}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\linewidth}{lX}
+    \toprule
+    \textbf{Elemento} & \textbf{Definição} \\
+    \midrule
+    Observação
+      & $x_t = (q_t,\,\dot{q}_t)$, possivelmente corrompida por ruído gaussiano
+        $\mathcal{N}(0,\sigma^2)$ \\
+    Ação
+      & Força de controle $u_t \in \mathbb{R}$, aplicada aditivamente ao sistema \\
+    Recompensa
+      & $r_t = -\norm{x_t - x^*}^2 - \lambda u_t^2$, penalizando desvio do
+        estado alvo e custo de controle \\
+    Episódio
+      & $T$ passos de tempo com reinicialização aleatória do estado inicial \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+A escolha do Duffing é motivada por: (1) dinâmica caótica com transições ricas
+entre regimes; (2) ser um \emph{benchmark} estabelecido em controle não linear;
+(3) ter tarefa de controle com recompensa bem definida, facilitando comparações.
+
+% -----------------------------------------------------------------------
+\section{Pipeline Topológico}
+% -----------------------------------------------------------------------
+
+A partir da janela temporal $x_{t-w:t}$, a \emph{persistence image} é
+construída em quatro etapas:
+
+\textbf{Etapa 1. Embedding por atraso (Takens).}
+A janela $x_{t-w:t}$ é mapeada para uma nuvem de pontos em $\mathbb{R}^d$ via
+embedding por atraso com parâmetros $(d,\tau)$ selecionados por critério de
+informação mútua sobre trajetórias sem ruído.
+
+\textbf{Etapa 2. Complexo de Vietoris-Rips.}
+Construído sobre a nuvem de pontos com filtração por distância euclidiana, para
+valores crescentes do limiar $\epsilon$.
+
+\textbf{Etapa 3. Homologia persistente.}
+Extração dos diagramas de persistência em dimensões $H_0$ (componentes conexas)
+e $H_1$ (ciclos de dimensão 1).
+
+\textbf{Etapa 4. Persistence image.}
+Vetorização do diagrama de persistência em uma grade $n \times n$ com kernel
+gaussiano, produzindo um vetor de dimensão fixa $n^2$ concatenado ao estado do
+agente.
+
+% -----------------------------------------------------------------------
+\section{Representação de Estado e Baselines}
+% -----------------------------------------------------------------------
+
+Quatro agentes serão treinados com o mesmo algoritmo (SAC), variando apenas a
+representação de estado:
+
+\begin{table}[h!]
+  \centering
+  \caption{Agentes comparados nos experimentos.}
+  \label{tab:agents}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\linewidth}{llX}
+    \toprule
+    \textbf{Agente} & \textbf{Representação} & \textbf{Motivação} \\
+    \midrule
+    B1: Pontual
+      & $s_t = x_t$
+      & Referência mínima; observação instantânea sem contexto \\
+    B2: Janela bruta
+      & $s_t = [x_t,\,x_{t-w:t}]$
+      & Isola o efeito do contexto temporal, sem extração estrutural \\
+    B3: Estatísticas
+      & $s_t = [x_t,\,\mu,\,\sigma^2,\,\hat{\rho}]$
+      & Isola o efeito da topologia frente a estatísticas descritivas simples \\
+    Proposto: TDA
+      & $s_t = [x_t,\,\PI(x_{t-w:t})]$
+      & Representação topológica via \emph{persistence image} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------------------
+\section{Metodologia}
+% -----------------------------------------------------------------------
+
+\subsection{Etapa 1: Pré-análise da Representação Topológica}
+
+Antes do treinamento de qualquer agente, será realizada uma análise exploratória
+das \emph{persistence images} geradas a partir de trajetórias do Duffing. Os
+objetivos desta etapa são:
+
+\begin{itemize}[itemsep=3pt]
+  \item Verificar se as imagens são estáveis sob pequenas perturbações de ruído.
+  \item Verificar se discriminam entre os regimes caótico e periódico do sistema.
+  \item Selecionar os hiperparâmetros do pipeline: tamanho de janela $w$,
+    parâmetros de embedding $(d,\tau)$ e resolução da grade $n \times n$.
+  \item Avaliar a separabilidade das representações via t-SNE e UMAP.
+\end{itemize}
+
+\subsection{Etapa 2: Treinamento dos Agentes}
+
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Algoritmo:} SAC via Stable-Baselines3.
+  \item \textbf{Protocolo de ruído:} os agentes são treinados \textbf{sem ruído}
+    e avaliados com níveis crescentes
+    $\sigma \in \{0,\;0{,}01,\;0{,}05,\;0{,}10,\;0{,}20\}$, separando
+    treinamento de avaliação para medir robustez genuína.
+  \item \textbf{Repetições:} 5 seeds por configuração para análise estatística
+    com intervalo de confiança.
+  \item \textbf{Métrica principal:} retorno acumulado médio por episódio em
+    função de $\sigma$.
+\end{itemize}
+
+\subsection{Etapa 3: Análise de Custo Computacional}
+
+Será medido e reportado o tempo médio de cálculo da representação por passo de
+tempo para cada agente, discutindo o trade-off entre qualidade informacional da
+representação e custo de uso em tempo real.
+
+% -----------------------------------------------------------------------
+\section{Avaliação}
+% -----------------------------------------------------------------------
+
+As comparações entre os modelos considerarão:
+
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Retorno acumulado médio} em função do nível de ruído $\sigma$.
+  \item \textbf{Taxa de degradação de desempenho} com o aumento de $\sigma$,
+    medida como queda percentual em relação ao desempenho a $\sigma = 0$.
+  \item \textbf{Estabilidade da política} ao longo dos episódios de avaliação.
+  \item \textbf{Custo computacional} por passo de tempo para cada representação.
+\end{itemize}
+
+
+% -----------------------------------------------------------------------
+\section{Roadmap}
+% -----------------------------------------------------------------------
+
+\begin{longtable}{p{3cm} p{6.5cm} p{4.5cm}}
+  \toprule
+  \textbf{Período} & \textbf{Atividade} & \textbf{Entregável} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+
+  Abril 2026
+    & Revisão bibliográfica: fundamentos de RL, TDA aplicada a séries temporais
+      e trabalhos em TDA + RL
+    & Fichamento estruturado e lista de referências \\[6pt]
+
+  Maio 2026
+    & Implementação do ambiente Duffing em Gymnasium (RK4) e do pipeline
+      topológico completo (Takens, Vietoris-Rips, homologia, persistence image)
+    & Ambiente e pipeline funcionais com testes de validação \\[6pt]
+
+  Junho 2026
+    & Pré-análise das \emph{persistence images}: estabilidade sob ruído,
+      separabilidade entre regimes, seleção de hiperparâmetros
+      ($w$, $d$, $\tau$, $n$)
+    & Relatório de pré-análise com visualizações (t-SNE/UMAP) \\[6pt]
+
+  Julho 2026
+    & Integração das representações ao SAC; treinamento dos quatro agentes sem
+      ruído; validação de convergência
+    & Agentes treinados e curvas de aprendizado \\[6pt]
+
+  Agosto 2026
+    & Experimentos comparativos: avaliação dos quatro agentes com
+      $\sigma \in \{0,\,0{,}01,\,0{,}05,\,0{,}10,\,0{,}20\}$, 5~seeds por
+      configuração; medição de custo computacional
+    & Tabelas e gráficos com intervalos de confiança \\[6pt]
+
+  Setembro 2026
+    & Análise estatística dos resultados; escrita dos capítulos de metodologia
+      e resultados
+    & Rascunho dos capítulos centrais \\[6pt]
+
+  Outubro 2026
+    & Escrita completa do TCC: introdução, revisão bibliográfica, discussão e
+      conclusão; integração de figuras e tabelas
+    & Primeira versão completa do TCC \\[6pt]
+
+  Novembro 2026
+    & Revisão com orientador, ajustes finais e preparação dos slides de
+      apresentação
+    & Versão final submetida e slides prontos \\[6pt]
+
+  Dezembro 2026
+    & Apresentação final
+    & \\
+
+\end{longtable}
+
+\end{document}

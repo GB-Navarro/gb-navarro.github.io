@@ -11,14 +11,14 @@
   const subsects  = document.querySelectorAll('.subsection');
 
   /* ── ROUTING ──────────────────────────────────────────────── */
-  const VALID = ['about', 'professional', 'academic'];
+  const VALID = ['academic'];
 
   function getHash() {
-    return window.location.hash.replace('#', '') || 'about';
+    return window.location.hash.replace('#', '') || 'academic';
   }
 
   function showPage(id) {
-    const target = VALID.includes(id) ? id : 'about';
+    const target = VALID.includes(id) ? id : 'academic';
 
     pages.forEach(p => p.classList.remove('active'));
     navLinks.forEach(l => l.classList.remove('active'));

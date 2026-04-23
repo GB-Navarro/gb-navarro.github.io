@@ -1,25 +1,374 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pagina pessoal</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Gabriel Navarro — Ciência da Computação, IME-USP">
+  <title>Gabriel Navarro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
-  <header>
-    <h1>Gabriel Navarro</h1>
-    <p>Seja bem-vindo a minha página pessoal!</p>
-  </header>
-  <main>
-    <section>
-      <h2>Links úteis</h2>
-      <ul>
-        <li><a href="MAC0102/index.html">MAC0102 - Caminhos no Bacharelado em Ciência da Computação (2025)</a></li>
-        <!--<li><a href="gestao-feadev/index.html">Gestão FEA.Dev 2025.1</a></li>-->
-        <!--<li><a href="https://github.com/GB-Navarro">GitHub</a></li>-->
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════════════════ -->
+  <nav id="nav" role="navigation" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#about">GN<span class="nav-brand-dot">.</span></a>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-list" role="list">
+        <li><a class="nav-link" href="#about">About Me</a></li>
+        <li><a class="nav-link" href="#professional">Profissional</a></li>
+        <li><a class="nav-link" href="#academic">Acadêmico</a></li>
       </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN
+       ═══════════════════════════════════════════════════════ -->
+  <main id="main">
+
+    <!-- ─────────────────────────────────────────────────────
+         ABOUT ME
+         ───────────────────────────────────────────────────── -->
+    <section id="about" class="page" aria-label="About Me">
+      <div class="page-inner">
+
+        <div class="hero">
+          <div class="hero-content">
+            <span class="eyebrow">Olá, eu sou</span>
+            <h1 class="hero-name">Gabriel<br>Navarro<span class="accent-dot">.</span></h1>
+            <p class="hero-role">Estudante de Ciência da Computação</p>
+            <p class="hero-institution">Universidade de São Paulo · IME-USP</p>
+            <p class="hero-bio">
+              Interessado na fronteira entre inteligência artificial, métodos matemáticos
+              e sistemas complexos. Meu TCC investiga como a topologia algébrica pode
+              tornar agentes de aprendizado por reforço mais robustos em ambientes caóticos.
+            </p>
+            <div class="hero-links">
+              <a class="pill-link" href="https://github.com/GB-Navarro" target="_blank" rel="noopener noreferrer">
+                <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+                GitHub
+              </a>
+              <a class="pill-link" href="mailto:gbnavarro@usp.br">
+                <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                E-mail
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orb-container">
+              <div class="orb"></div>
+              <div class="orb-ring orb-ring-1"></div>
+              <div class="orb-ring orb-ring-2"></div>
+              <div class="orb-ring orb-ring-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <p class="block-title">Áreas de interesse</p>
+          <div class="interest-grid">
+            <div class="interest-card">
+              <div class="interest-glyph">∇</div>
+              <h3>Aprendizado por Reforço</h3>
+              <p>Representação de estado, políticas estocásticas, aprendizado em ambientes contínuos e parcialmente observáveis.</p>
+            </div>
+            <div class="interest-card">
+              <div class="interest-glyph">∮</div>
+              <h3>Análise Topológica</h3>
+              <p>Homologia persistente, TDA aplicada a séries temporais, vetorização de diagramas de persistência.</p>
+            </div>
+            <div class="interest-card">
+              <div class="interest-glyph">λ</div>
+              <h3>Sistemas Dinâmicos</h3>
+              <p>Sistemas caóticos, equações diferenciais, controle não linear, bifurcações e fenômenos de sensibilidade.</p>
+            </div>
+            <div class="interest-card">
+              <div class="interest-glyph">Σ</div>
+              <h3>Fundamentos Teóricos</h3>
+              <p>Álgebra linear, análise, teoria dos grafos, complexidade computacional e matemática aplicada.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         PROFISSIONAL
+         ───────────────────────────────────────────────────── -->
+    <section id="professional" class="page" aria-label="Profissional">
+      <div class="page-inner">
+
+        <div class="page-header">
+          <h1>Profissional</h1>
+          <p class="page-desc">Trajetória, experiências e habilidades técnicas.</p>
+        </div>
+
+        <div class="content-block">
+          <p class="block-title">Experiência</p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-body">
+                <div class="timeline-meta">
+                  <span class="timeline-period">2025 — presente</span>
+                  <span class="timeline-tag">placeholder</span>
+                </div>
+                <h3 class="timeline-role">Cargo · Organização</h3>
+                <p class="timeline-desc">Descrição da experiência a ser preenchida.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <p class="block-title">Habilidades</p>
+          <div class="skills-section">
+            <div class="skill-group">
+              <span class="skill-group-label">Linguagens</span>
+              <div class="skill-tags">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">C</span>
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">Java</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <span class="skill-group-label">IA & ML</span>
+              <div class="skill-tags">
+                <span class="skill-tag">PyTorch</span>
+                <span class="skill-tag">Stable-Baselines3</span>
+                <span class="skill-tag">Gymnasium</span>
+                <span class="skill-tag">NumPy / SciPy</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <span class="skill-group-label">Ferramentas</span>
+              <div class="skill-tags">
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">Linux</span>
+                <span class="skill-tag">LaTeX</span>
+                <span class="skill-tag">Jupyter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         ACADÊMICO
+         ───────────────────────────────────────────────────── -->
+    <section id="academic" class="page" aria-label="Acadêmico">
+      <div class="page-inner">
+
+        <div class="sub-nav-wrapper">
+          <nav class="sub-nav" aria-label="Seções acadêmicas">
+            <button class="sub-tab active" data-target="overview">Visão Geral</button>
+            <button class="sub-tab" data-target="tcc">TCC</button>
+          </nav>
+        </div>
+
+        <!-- ── Subsection: Visão Geral ── -->
+        <div class="subsection active" id="sub-overview">
+
+          <div class="page-header">
+            <h1>Formação Acadêmica</h1>
+            <p class="page-desc">Bacharelado em Ciência da Computação pela Universidade de São Paulo.</p>
+          </div>
+
+          <div class="content-block">
+            <div class="degree-card">
+              <div class="degree-left">
+                <div class="degree-badge">USP</div>
+                <div>
+                  <h2 class="degree-name">Bacharelado em Ciência da Computação</h2>
+                  <p class="degree-institution">Instituto de Matemática e Estatística — IME-USP</p>
+                  <p class="degree-period">2023 — presente</p>
+                </div>
+              </div>
+              <p class="degree-desc">
+                Formação rigorosa em fundamentos teóricos e práticos da computação: algoritmos,
+                estruturas de dados, sistemas operacionais, redes, inteligência artificial,
+                e matemática aplicada — álgebra linear, cálculo, probabilidade e estatística.
+              </p>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <p class="block-title">Envolvimento</p>
+            <div class="involvement-list">
+              <div class="involvement-item">
+                <span class="inv-year">2025</span>
+                <div class="inv-content">
+                  <h3>FEA.Dev</h3>
+                  <p>Liga estudantil de tecnologia. Participação na gestão e desenvolvimento de projetos voltados à inovação tecnológica.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── Subsection: TCC ── -->
+        <div class="subsection" id="sub-tcc">
+
+          <div class="tcc-hero">
+            <div class="tcc-hero-inner">
+              <span class="tcc-eyebrow">Trabalho de Conclusão de Curso · IME-USP · 2025–2026</span>
+              <h1 class="tcc-title">
+                Descritores de Homologia Persistente
+                como Representação de Estado em
+                Aprendizado por Reforço
+              </h1>
+              <p class="tcc-subtitle">Robustez a Ruído em Sistemas Dinâmicos Caóticos</p>
+              <a class="btn-proposal" href="academic/tcc/proposal/index.html">
+                Acessar Proposta
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <p class="block-title">Motivação</p>
+            <div class="prose-block">
+              <p>
+                Em sistemas dinâmicos caóticos, uma única observação instantânea \(x_t\) pode ser
+                insuficiente para caracterizar o regime atual do sistema. Pequenas perturbações nas
+                condições iniciais geram trajetórias radicalmente distintas — e o ruído observacional
+                amplifica essa instabilidade de forma sistemática.
+              </p>
+              <p>
+                A limitação de representações <em>pontuais</em> de estado é conhecida: sem contexto
+                temporal, o agente não consegue distinguir estados transitórios de estacionários, nem
+                regimes periódicos de caóticos. Ampliar a janela de contexto sem estrutura não resolve
+                o problema — a informação cresce, mas sem organização.
+              </p>
+              <p>
+                A proposta deste trabalho é usar a <strong>topologia</strong> como princípio
+                organizador: extrair da janela temporal recente um descritor estrutural — a
+                <em>persistence image</em> — que captura propriedades geométricas da trajetória
+                de forma compacta, estável e diretamente integrável a redes neurais.
+              </p>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <div class="rq-card">
+              <span class="rq-label">Pergunta de Pesquisa</span>
+              <p class="rq-text">
+                A incorporação de <em>persistence images</em> de janelas temporais à representação
+                de estado produz agentes de RL com maior robustez a ruído observacional do que
+                representações baseadas em observação pontual ou em estatísticas descritivas da
+                mesma janela, no contexto de controle do oscilador de Duffing?
+              </p>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <p class="block-title">Representação proposta</p>
+            <div class="prose-block">
+              <p>A representação de estado investigada é da forma:</p>
+              <div class="math-display">
+                $$s_t = \left[x_t,\; \mathrm{PI}(x_{t-w:t})\right]$$
+              </div>
+              <p>
+                onde \(x_t = (q_t, \dot{q}_t)\) é a observação instantânea do sistema e
+                \(\mathrm{PI}(\cdot)\) é uma <em>persistence image</em> — vetor de dimensão fixa
+                \(n^2\) derivado da homologia persistente da nuvem de pontos gerada pela trajetória
+                recente via embedding por atraso (Takens).
+              </p>
+              <p>
+                Persistence images são teoricamente estáveis a pequenas perturbações dos dados de
+                entrada, diferenciáveis e de dimensão fixa — o que as torna diretamente integráveis
+                como entrada de redes neurais sem adaptações arquiteturais.
+              </p>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <p class="block-title">Pipeline & Metodologia</p>
+            <div class="method-steps">
+              <div class="method-step">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                  <h3>Pré-análise Exploratória</h3>
+                  <p>Verificação de estabilidade e discriminabilidade das persistence images em trajetórias do Duffing, antes do treinamento de qualquer agente. Seleção de hiperparâmetros do pipeline.</p>
+                </div>
+              </div>
+              <div class="method-step">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                  <h3>Pipeline Topológico</h3>
+                  <p>Embedding por atraso (Takens) → Complexo de Vietoris-Rips → Homologia persistente \((H_0, H_1)\) → Persistence image em grade \(n \times n\) com kernel gaussiano.</p>
+                </div>
+              </div>
+              <div class="method-step">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                  <h3>Treinamento & Avaliação</h3>
+                  <p>4 agentes SAC (proposto + 3 baselines), treinados sem ruído, avaliados com \(\sigma \in \{0,\; 0.01,\; 0.05,\; 0.10,\; 0.20\}\), com 5 seeds por configuração para análise estatística.</p>
+                </div>
+              </div>
+              <div class="method-step">
+                <div class="step-num">04</div>
+                <div class="step-body">
+                  <h3>Análise Comparativa</h3>
+                  <p>Degradação de retorno acumulado em função de \(\sigma\), intervalos de confiança, e custo computacional por passo de tempo para cada representação.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <div class="proposal-cta">
+              <h2>Proposta Completa</h2>
+              <p>
+                A proposta formal do TCC — com definições, hipóteses, metodologia experimental
+                detalhada, baselines e resultados esperados — está disponível como uma
+                apresentação interativa em formato de slides.
+              </p>
+              <a class="btn-proposal" href="academic/tcc/proposal/index.html">
+                Ver Proposta em Slides
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div><!-- /sub-tcc -->
+
+      </div>
+    </section>
+
   </main>
+
+  <!-- KaTeX -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous" onload="window.initKatex && window.initKatex()"></script>
+
+  <script src="assets/js/app.js"></script>
 </body>
 </html>

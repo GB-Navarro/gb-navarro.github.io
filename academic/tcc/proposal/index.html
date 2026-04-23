@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proposta de TCC — Gabriel Navarro">
+  <title>Proposta · TCC · Gabriel Navarro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="proposal.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TOP BAR
+       ═══════════════════════════════════════════════════════ -->
+  <header id="topbar">
+    <a class="topbar-back" href="../../../index.html#academic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M19 12H5m7-7-7 7 7 7"/>
+      </svg>
+      Voltar
+    </a>
+    <span class="topbar-title">Proposta de TCC — Gabriel Navarro</span>
+    <span class="topbar-counter" id="slide-counter"><span>1</span> / 12</span>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE STAGE
+       ═══════════════════════════════════════════════════════ -->
+  <main id="stage" role="main" aria-live="polite">
+
+    <!-- ── SLIDE 01 · Título ────────────────────────────────── -->
+    <div class="slide" id="slide-01" role="region" aria-label="Slide 1 de 12">
+      <span class="slide-label">Proposta de TCC · IME-USP</span>
+      <h1 class="slide-title">
+        Descritores de Homologia Persistente<br>
+        como Representação de Estado em<br>
+        Aprendizado por Reforço
+      </h1>
+      <p class="slide-subtitle">Robustez a Ruído em Sistemas Dinâmicos Caóticos</p>
+      <p class="slide-meta">Gabriel Navarro · gbnavarro@usp.br · 2025–2026</p>
+    </div>
+
+    <!-- ── SLIDE 02 · Contexto ──────────────────────────────── -->
+    <div class="slide" id="slide-02" role="region" aria-label="Slide 2 de 12">
+      <span class="slide-label">Contexto</span>
+      <h2 class="slide-title">Sistemas Dinâmicos Caóticos</h2>
+      <div class="slide-body">
+        <ul class="bullet-list">
+          <li><strong>Sensibilidade às condições iniciais:</strong> trajetórias próximas divergem exponencialmente, tornando o sistema impredizível a longo prazo.</li>
+          <li><strong>Transições de regime:</strong> o sistema oscila entre comportamento periódico e caótico conforme os parâmetros, sem fronteiras nítidas.</li>
+          <li><strong>Ruído observacional:</strong> perturbações nos sensores amplificam a instabilidade — pequenos erros de leitura produzem grandes divergências no estado inferido.</li>
+          <li><strong>Exemplo canônico:</strong> o oscilador de Duffing forçado, amplamente usado como benchmark em controle não linear.</li>
+        </ul>
+        <div class="highlight-box" style="margin-top:1.5rem;">
+          <p>Ambientes caóticos são um caso-limite natural para qualquer representação de estado: testam não apenas a capacidade de aprender, mas a capacidade de <em>perceber</em> corretamente.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SLIDE 03 · O Problema ────────────────────────────── -->
+    <div class="slide" id="slide-03" role="region" aria-label="Slide 3 de 12">
+      <span class="slide-label">O Problema</span>
+      <h2 class="slide-title">Representações Pontuais São Insuficientes</h2>
+      <div class="slide-body">
+        <ul class="bullet-list">
+          <li>Uma única observação \(x_t = (q_t, \dot{q}_t)\) pode ser <strong>indistinguível</strong> entre dois regimes dinâmicos completamente diferentes.</li>
+          <li>Sem contexto temporal, o agente não sabe se está em uma trajetória periódica estável ou em um transitório caótico.</li>
+          <li><strong>Ampliar a janela bruta</strong> resolve parcialmente: o agente tem mais dados, mas sem estrutura — a dimensão cresce sem organização.</li>
+          <li><strong>Estatísticas simples</strong> (média, variância) perdem informação geométrica essencial sobre a trajetória recente.</li>
+        </ul>
+        <p style="margin-top:1.5rem;color:var(--c-text-2);font-size:1rem;line-height:1.72;">
+          O problema central é: como extrair da janela temporal uma representação que seja ao mesmo tempo
+          <strong style="color:var(--c-text)">compacta</strong>,
+          <strong style="color:var(--c-text)">informativa sobre a dinâmica local</strong> e
+          <strong style="color:var(--c-text)">robusta a ruído</strong>?
+        </p>
+      </div>
+    </div>
+
+    <!-- ── SLIDE 04 · Pergunta de Pesquisa ──────────────────── -->
+    <div class="slide" id="slide-04" role="region" aria-label="Slide 4 de 12">
+      <span class="slide-label">Pergunta de Pesquisa</span>
+      <h2 class="slide-title">A Questão Central</h2>
+      <div class="highlight-box">
+        <p>
+          A incorporação de <em>persistence images</em> de janelas temporais à representação
+          de estado produz agentes de RL com maior robustez a ruído observacional do que
+          representações baseadas em observação pontual ou em estatísticas descritivas da
+          mesma janela, no contexto de controle do oscilador de Duffing forçado?
+        </p>
+      </div>
+      <div class="slide-body" style="margin-top:1.5rem;">
+        <p>
+          A pergunta é construída para ser respondivelmente experimental: há baselines claros,
+          uma métrica principal (retorno acumulado em função do nível de ruído \(\sigma\))
+          e um protocolo controlado que isola cada variável.
+        </p>
+      </div>
+    </div>
+
+    <!-- ── SLIDE 05 · A Proposta ────────────────────────────── -->
+    <div class="slide" id="slide-05" role="region" aria-label="Slide 5 de 12">
+      <span class="slide-label">A Proposta</span>
+      <h2 class="slide-title">Topologia como Representação de Estado</h2>
+      <div class="slide-body">
+        <p>A representação de estado investigada é:</p>
+        <div class="math-block">
+          $$s_t = \left[x_t,\; \mathrm{PI}(x_{t-w:t})\right]$$
+        </div>
+        <ul class="bullet-list">
+          <li>\(x_t = (q_t, \dot{q}_t)\) é a <strong>observação instantânea</strong> do sistema.</li>
+          <li>\(x_{t-w:t}\) é a <strong>janela temporal</strong> das \(w\) observações mais recentes.</li>
+          <li>\(\mathrm{PI}(\cdot)\) é a <em>persistence image</em> — vetor de dimensão fixa \(n^2\) derivado da <strong>homologia persistente</strong> da nuvem de pontos induzida pela trajetória recente.</li>
+        </ul>
+        <p style="margin-top:1rem;">
+          Persistence images são <strong>teoricamente estáveis</strong> a pequenas perturbações dos dados de entrada,
+          <strong>diferenciáveis</strong> e de <strong>dimensão fixa</strong> — integráveis diretamente a redes neurais.
+        </p>
+      </div>
+    </div>
+
+    <!-- ── SLIDE 06 · TDA ────────────────────────────────────── -->
+    <div class="slide" id="slide-06" role="region" aria-label="Slide 6 de 12">
+      <span class="slide-label">Ferramental Teórico</span>
+      <h2 class="slide-title">Homologia Persistente & Persistence Images</h2>
+      <div class="slide-body">
+        <ul class="bullet-list">
+          <li><strong>TDA (Topological Data Analysis):</strong> extrai estrutura multiescala de dados usando conceitos de topologia algébrica.</li>
+          <li><strong>Homologia persistente:</strong> identifica e quantifica componentes conexas \((H_0)\) e ciclos \((H_1)\) que <em>persistem</em> sob diferentes escalas de filtração.</li>
+          <li><strong>Diagrama de persistência:</strong> conjunto de pares \((\text{birth}, \text{death})\) que resumem a topologia da nuvem de pontos.</li>
+          <li><strong>Persistence image:</strong> vetorização estável do diagrama via discretização em grade \(n \times n\) com suavização gaussiana — produz um vetor de dimensão fixa \(n^2\).</li>
+        </ul>
+        <div class="highlight-box" style="margin-top:1.5rem;">
+          <p>A estabilidade teórica das persistence images (Adams et al., 2017) garante que pequenas perturbações nos dados produzem pequenas perturbações na representação — propriedade essencial para robustez a ruído.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SLIDE 07 · Pipeline ───────────────────────────────── -->
+    <div class="slide" id="slide-07" role="region" aria-label="Slide 7 de 12">
+      <span class="slide-label">Pipeline Topológico</span>
+      <h2 class="slide-title">4 Etapas: da Janela à Representação</h2>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-n">01</div>
+          <div class="step-text">
+            <h4>Embedding por Atraso (Takens)</h4>
+            <p>A janela \(x_{t-w:t}\) é mapeada para uma nuvem de pontos em \(\mathbb{R}^d\) via embedding com parâmetros \((d, \tau)\) selecionados por critério de informação mútua.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-n">02</div>
+          <div class="step-text">
+            <h4>Complexo de Vietoris-Rips</h4>
+            <p>Construído sobre a nuvem de pontos com filtração por distância euclidiana para valores crescentes do limiar \(\epsilon\). Define a estrutura simplicial.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-n">03</div>
+          <div class="step-text">
+            <h4>Homologia Persistente</h4>
+            <p>Extração dos diagramas de persistência em dimensões \(H_0\) (componentes conexas) e \(H_1\) (ciclos de dimensão 1).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-n">04</div>
+          <div class="step-text">
+            <h4>Persistence Image</h4>
+            <p>Vetorização do diagrama em grade \(n \times n\) com kernel gaussiano — produz vetor de dimensão fixa \(n^2\) concatenado ao estado \(x_t\).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SLIDE 08 · Ambiente ───────────────────────────────── -->
+    <div class="slide" id="slide-08" role="region" aria-label="Slide 8 de 12">
+      <span class="slide-label">Ambiente de Controle</span>
+      <h2 class="slide-title">Oscilador de Duffing Forçado</h2>
+      <div class="slide-body">
+        <p>Equação de movimento:</p>
+        <div class="math-block">
+          $$\ddot{q} + \delta\dot{q} + \alpha q + \beta q^3 = \gamma\cos(\omega t)$$
+        </div>
+        <ul class="bullet-list" style="margin-top:0.75rem;">
+          <li><strong>Observação:</strong> \(x_t = (q_t, \dot{q}_t)\), possivelmente corrompida por ruído gaussiano \(\mathcal{N}(0, \sigma^2)\).</li>
+          <li><strong>Ação:</strong> força de controle \(u_t \in \mathbb{R}\), aplicada aditivamente ao sistema.</li>
+          <li><strong>Recompensa:</strong> \(r_t = -\|x_t - x^*\|^2 - \lambda u_t^2\), penalizando desvio do alvo e custo de controle.</li>
+          <li><strong>Implementação:</strong> integração numérica por Runge-Kutta de 4ª ordem (RK4), interface compatível com Gymnasium.</li>
+        </ul>
+        <p style="margin-top:1rem;">
+          A escolha do Duffing é motivada por sua dinâmica caótica rica, por ser benchmark estabelecido em controle não linear, e por ter tarefa de recompensa bem definida.
+        </p>
+      </div>
+    </div>
+
+    <!-- ── SLIDE 09 · Baselines ──────────────────────────────── -->
+    <div class="slide" id="slide-09" role="region" aria-label="Slide 9 de 12">
+      <span class="slide-label">Design Experimental</span>
+      <h2 class="slide-title">4 Agentes — Mesmo Algoritmo (SAC)</h2>
+      <div class="slide-body">
+        <p style="margin-bottom:1.25rem;">Cada baseline isola uma dimensão da contribuição topológica:</p>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Agente</th>
+              <th>Representação de estado</th>
+              <th>O que isola</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B1 · Pontual</td>
+              <td>\(s_t = x_t\)</td>
+              <td>Referência mínima</td>
+            </tr>
+            <tr>
+              <td>B2 · Janela bruta</td>
+              <td>\(s_t = [x_t,\, x_{t-w:t}]\)</td>
+              <td>Efeito do contexto temporal</td>
+            </tr>
+            <tr>
+              <td>B3 · Janela + stats</td>
+              <td>\(s_t = [x_t,\, \mu,\, \sigma^2,\, \hat{\rho}]\)</td>
+              <td>Topologia vs. estatísticas simples</td>
+            </tr>
+            <tr class="highlight">
+              <td>TDA · Proposto</td>
+              <td>\(s_t = [x_t,\, \mathrm{PI}(x_{t-w:t})]\)</td>
+              <td>— (alvo)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1rem;font-size:0.875rem;color:var(--c-text-3);">
+          Sem B2, qualquer ganho pode ser atribuído ao contexto. Sem B3, ao invés de estrutura topológica. Apenas a comparação conjunta isola a contribuição da topologia.
+        </p>
+      </div>
+    </div>
+
+    <!-- ── SLIDE 10 · Hipóteses ──────────────────────────────── -->
+    <div class="slide" id="slide-10" role="region" aria-label="Slide 10 de 12">
+      <span class="slide-label">Hipóteses</span>
+      <h2 class="slide-title">Três Hipóteses Testáveis</h2>
+      <div class="hypo-cards">
+        <div class="hypo-card">
+          <div class="hypo-id">H1</div>
+          <p class="hypo-text">
+            <strong>Robustez a ruído:</strong> sob ruído gaussiano aditivo \(\sigma > 0\), o agente TDA
+            apresenta menor degradação de retorno acumulado em relação ao seu desempenho sem ruído,
+            comparado a B1, B2 e B3.
+          </p>
+        </div>
+        <div class="hypo-card">
+          <div class="hypo-id">H2</div>
+          <p class="hypo-text">
+            <strong>Discriminação entre regimes:</strong> a persistence image varia de forma mais
+            discriminativa entre os regimes dinâmicos do Duffing (caótico vs. periódico) do que
+            as estatísticas de B3 — verificável por t-SNE / UMAP antes do treinamento de RL.
+          </p>
+        </div>
+        <div class="hypo-card">
+          <div class="hypo-id">H3</div>
+          <p class="hypo-text">
+            <strong>Ganho topológico além do contexto:</strong> o ganho de robustez do agente TDA
+            não é explicado apenas pelo aumento de contexto — B2, com a mesma janela mas sem
+            extração topológica, apresentará desempenho inferior ao agente TDA sob ruído.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SLIDE 11 · Protocolo ──────────────────────────────── -->
+    <div class="slide" id="slide-11" role="region" aria-label="Slide 11 de 12">
+      <span class="slide-label">Protocolo Experimental</span>
+      <h2 class="slide-title">Controle Rigoroso de Variáveis</h2>
+      <div class="protocol-grid">
+        <div class="proto-card">
+          <p class="proto-label">Algoritmo de RL</p>
+          <p class="proto-value"><strong>SAC</strong> via Stable-Baselines3</p>
+        </div>
+        <div class="proto-card">
+          <p class="proto-label">Treinamento</p>
+          <p class="proto-value">Sem ruído <strong>(\(\sigma = 0\))</strong> para todos os agentes</p>
+        </div>
+        <div class="proto-card">
+          <p class="proto-label">Avaliação</p>
+          <p class="proto-value">\(\sigma \in \{0,\, 0.01,\, 0.05,\, 0.10,\, 0.20\}\)</p>
+        </div>
+        <div class="proto-card">
+          <p class="proto-label">Repetições</p>
+          <p class="proto-value"><strong>5 seeds</strong> por configuração — intervalo de confiança 95%</p>
+        </div>
+        <div class="proto-card">
+          <p class="proto-label">Métrica principal</p>
+          <p class="proto-value">Retorno acumulado médio por episódio em função de \(\sigma\)</p>
+        </div>
+        <div class="proto-card">
+          <p class="proto-label">Métrica secundária</p>
+          <p class="proto-value">Custo computacional por passo de tempo para cada representação</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SLIDE 12 · Closing ────────────────────────────────── -->
+    <div class="slide" id="slide-12" role="region" aria-label="Slide 12 de 12">
+      <span class="slide-label">Resultado Esperado</span>
+      <h2 class="slide-title">Uma Resposta Experimental Rigorosa</h2>
+      <p class="closing-sub">
+        Este trabalho busca responder, com comparações controladas e análise estatística,
+        <em>se</em> persistence images conferem a agentes de RL robustez a ruído superior
+        à obtida por baselines naturais — e <em>a que custo computacional</em>.
+      </p>
+      <div class="deliver-list" style="margin-bottom:2.5rem;">
+        <div class="deliver-item">
+          <div class="deliver-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p><strong>Revisão bibliográfica</strong> — RL, TDA aplicada a séries temporais, TDA+RL existente.</p>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p><strong>Pré-análise exploratória</strong> — estabilidade e discriminabilidade das PIs no Duffing.</p>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p><strong>Pipeline reproduzível</strong> — código documentado para extração de descritores topológicos.</p>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p><strong>Análise crítica</strong> — quando a topologia agrega valor, quando não agrega, e o trade-off computacional.</p>
+        </div>
+      </div>
+      <a class="btn-back" href="../../../index.html#academic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M19 12H5m7-7-7 7 7 7"/>
+        </svg>
+        Voltar à página principal
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       BOTTOM BAR
+       ═══════════════════════════════════════════════════════ -->
+  <footer id="bottombar">
+    <button class="nav-arrow" id="btn-prev" aria-label="Slide anterior" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+
+    <div id="dots" role="tablist" aria-label="Navegar por slide">
+      <!-- generated by JS -->
+      <button class="dot" role="tab" aria-label="Slide 1"></button>
+      <button class="dot" role="tab" aria-label="Slide 2"></button>
+      <button class="dot" role="tab" aria-label="Slide 3"></button>
+      <button class="dot" role="tab" aria-label="Slide 4"></button>
+      <button class="dot" role="tab" aria-label="Slide 5"></button>
+      <button class="dot" role="tab" aria-label="Slide 6"></button>
+      <button class="dot" role="tab" aria-label="Slide 7"></button>
+      <button class="dot" role="tab" aria-label="Slide 8"></button>
+      <button class="dot" role="tab" aria-label="Slide 9"></button>
+      <button class="dot" role="tab" aria-label="Slide 10"></button>
+      <button class="dot" role="tab" aria-label="Slide 11"></button>
+      <button class="dot" role="tab" aria-label="Slide 12"></button>
+    </div>
+
+    <button class="nav-arrow" id="btn-next" aria-label="Próximo slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+  </footer>
+
+  <div class="swipe-hint">← deslize →</div>
+
+  <!-- KaTeX -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <script src="proposal.js"></script>
+</body>
+</html>

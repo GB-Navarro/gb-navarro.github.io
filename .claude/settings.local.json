@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/gsilv/.claude/projects/c--Users-gsilv-Github-Repositories-gb-navarro-github-io/memory/**)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\gsilv\\.claude\\projects\\c--Users-gsilv-Github-Repositories-gb-navarro-github-io\\memory"
+    ]
+  }
+}

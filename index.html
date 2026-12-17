@@ -236,14 +236,14 @@
 
           <div class="tcc-hero">
             <div class="tcc-hero-inner">
-              <span class="tcc-eyebrow">Trabalho de Conclusão de Curso · IME-USP · 2025–2026</span>
+              <span class="tcc-eyebrow">Trabalho de Conclusão de Curso · IME-USP · 2026</span>
               <h1 class="tcc-title">
                 Homologia persistente como representação de estado em
                 aprendizado de máquina: estudo no oscilador de Duffing
               </h1>
               <dl class="tcc-meta">
                 <div><dt>Aluno</dt><dd>Gabriel da Silva Navarro</dd></div>
-                <div><dt>Orientador</dt><dd>Prof. Eduardo Colli</dd></div>
+                <div><dt>Orientador</dt><dd>Prof. Dr. Eduardo Colli</dd></div>
               </dl>
               <div class="tcc-actions">
                 <a class="btn-proposal" href="monografia.pdf" target="_blank" rel="noopener noreferrer">
@@ -317,9 +317,9 @@
                   <strong>classificação de regimes</strong> periódicos e caóticos, sem a interferência do controle.
                 </p>
                 <p>
-                  A proposta parte de uma limitação conhecida das representações de estado em RL
-                  <span class="ref-inline">(Lesort et al., 2018)</span>: em sistemas dinâmicos caóticos,
-                  uma única observação pode ser insuficiente para caracterizar o regime atual do sistema.
+                  A proposta parte de um problema de observabilidade: com ruído de medição, estados
+                  diferentes podem produzir leituras semelhantes, e o histórico de observações pode ajudar
+                  a estimar o estado <span class="ref-inline">(Kaelbling et al., 1998)</span>.
                   Em vez de simplesmente ampliar o contexto com uma janela bruta de observações, propõe-se
                   extrair um <strong>descritor estrutural</strong>, as <em>imagens de persistência</em>,
                   capaz de resumir propriedades topológicas da trajetória recente em um vetor de dimensão fixa.
@@ -339,8 +339,8 @@
                 <p>
                   O trabalho é delimitado a um <strong>processamento topológico fixo</strong>, a um
                   <strong>único ambiente de controle com dinâmica caótica</strong> (oscilador de Duffing
-                  forçado) e a um <strong>algoritmo de RL consolidado</strong> (Soft Actor-Critic), de modo
-                  a permitir um controle experimental mais rigoroso.
+                  forçado) e a um <strong>algoritmo de RL consolidado</strong> (Soft Actor-Critic), para que
+                  as comparações difiram apenas na representação de estado.
                 </p>
               </div>
             </div>
@@ -389,10 +389,9 @@
               <p class="block-title">Ambiente — Oscilador de Duffing Forçado</p>
               <div class="prose-block">
                 <p>
-                  O ambiente de controle é o oscilador de Duffing forçado, sistema dinâmico não
-                  linear com transições ricas entre regimes periódico e caótico, amplamente utilizado
-                  como <em>benchmark</em> em controle não linear
-                  <span class="ref-inline">(Recht, 2019)</span>. Com a força de controle \(u(t)\):
+                  O ambiente de controle é o oscilador de Duffing forçado, cujo movimento sem controle
+                  pode ser periódico ou caótico, conforme a amplitude do forçamento
+                  <span class="ref-inline">(Holmes, 1979)</span>. Com a força de controle \(u(t)\):
                 </p>
                 <div class="math-display">
                   $$\ddot{q} + \delta\dot{q} + \alpha q + \beta q^3 = \gamma\cos(\omega t) + u(t)$$
@@ -466,7 +465,7 @@
                   <div class="step-num">04</div>
                   <div class="step-body">
                     <h3>Imagens de Persistência</h3>
-                    <p>Vetorização de cada diagrama, com a biblioteca Persim, em uma grade \(10 \times 10\) com núcleo gaussiano e peso igual à vida \(d - b\) de cada classe, produzindo um vetor de 200 componentes. O lado da grade é fixado a partir de janelas limpas de calibração. Como esse peso não é limitado, as garantias de estabilidade da literatura não se aplicam diretamente.</p>
+                    <p>Vetorização de cada diagrama, com a biblioteca Persim, em uma grade \(10 \times 10\) com núcleo gaussiano e peso igual à vida \(d - b\) de cada classe: 100 componentes por diagrama, 200 com \(H_0\) e \(H_1\). O lado da grade é fixado a partir de janelas limpas de calibração. Como esse peso não é limitado, as garantias de estabilidade da literatura não se aplicam diretamente.</p>
                   </div>
                 </div>
               </div>
@@ -540,7 +539,7 @@
                   <div class="step-num">04</div>
                   <div class="step-body">
                     <h3>Análise de Custo Computacional</h3>
-                    <p>Medição do tempo de construção da entrada e do tempo de decisão de cada agente, discutindo o compromisso entre a informação da representação e a viabilidade em tempo real.</p>
+                    <p>Medição do tempo de construção da entrada e do tempo de decisão de cada agente, para estimar quanto a representação topológica acrescenta ao tempo de cada decisão.</p>
                   </div>
                 </div>
               </div>
@@ -556,7 +555,7 @@
                   <tbody>
                     <tr>
                       <td>Abr 2026</td>
-                      <td>Revisão bibliográfica: fundamentos de RL, TDA aplicada a séries temporais e trabalhos em TDA + RL</td>
+                      <td>Revisão bibliográfica: fundamentos de RL, análise topológica de dados aplicada a séries temporais e trabalhos que a combinam com RL</td>
                       <td>Fichamento e lista de referências</td>
                     </tr>
                     <tr>
@@ -586,18 +585,18 @@
                     </tr>
                     <tr>
                       <td>Out 2026</td>
-                      <td>Escrita completa do TCC: introdução, revisão bibliográfica, discussão e conclusão</td>
+                      <td>Escrita completa do TCC: introdução, fundamentação teórica e conclusão</td>
                       <td>Primeira versão completa do TCC</td>
                     </tr>
                     <tr>
                       <td>Nov 2026</td>
-                      <td>Revisão com orientador, ajustes finais e preparação dos slides de apresentação</td>
-                      <td>Versão final submetida e slides prontos</td>
+                      <td>Revisão com o orientador e ajustes no texto</td>
+                      <td>Versão para revisão</td>
                     </tr>
                     <tr>
                       <td>Dez 2026</td>
-                      <td>Apresentação final</td>
-                      <td>—</td>
+                      <td>Exposição do pôster, apresentação e revisão final da monografia</td>
+                      <td>Pôster, slides e versão final da monografia</td>
                     </tr>
                   </tbody>
                 </table>
@@ -628,16 +627,16 @@
               <p class="block-title">Referências Bibliográficas</p>
               <ol class="references-list">
                 <li>
-                  CHAZAL, Frédéric; MICHEL, Bertrand. <strong>An introduction to Topological Data Analysis: fundamental and practical aspects for data scientists.</strong> <em>arXiv preprint arXiv:1710.04019</em>, 2021.
+                  CHAZAL, Frédéric; MICHEL, Bertrand. <strong>An introduction to Topological Data Analysis: fundamental and practical aspects for data scientists.</strong> <em>Frontiers in Artificial Intelligence</em>, v. 4, 667963, 2021. DOI: 10.3389/frai.2021.667963.
                 </li>
                 <li>
                   HAARNOJA, Tuomas; ZHOU, Aurick; HARTIKAINEN, Kristian; TUCKER, George; HA, Sehoon; TAN, Jie; KUMAR, Vikash; ZHU, Henry; GUPTA, Abhishek; ABBEEL, Pieter; LEVINE, Sergey. <strong>Soft Actor-Critic Algorithms and Applications.</strong> <em>arXiv preprint arXiv:1812.05905</em>, 2018.
                 </li>
                 <li>
-                  LESORT, Timothée; DÍAZ-RODRÍGUEZ, Natalia; GOUDOU, Jean-François; FILLIAT, David. <strong>State Representation Learning for Control: An Overview.</strong> <em>arXiv preprint arXiv:1802.04181</em>, 2018.
+                  HOLMES, Philip. <strong>A nonlinear oscillator with a strange attractor.</strong> <em>Philosophical Transactions of the Royal Society of London. Series A, Mathematical and Physical Sciences</em>, v. 292, n. 1394, p. 419–448, 1979. DOI: 10.1098/rsta.1979.0068.
                 </li>
                 <li>
-                  RECHT, Benjamin. <strong>A Tour of Reinforcement Learning: The View from Continuous Control.</strong> <em>Annual Review of Control, Robotics, and Autonomous Systems</em>, v. 2, p. 253–279, 2019. DOI: 10.1146/annurev-control-053018-023825.
+                  KAELBLING, Leslie Pack; LITTMAN, Michael L.; CASSANDRA, Anthony R. <strong>Planning and acting in partially observable stochastic domains.</strong> <em>Artificial Intelligence</em>, v. 101, n. 1–2, p. 99–134, 1998. DOI: 10.1016/S0004-3702(98)00023-X.
                 </li>
               </ol>
             </div>
@@ -652,7 +651,8 @@
                 <p>
                   Pôster do trabalho em formato A1, com o problema de controle, a construção dos
                   descritores de homologia persistente, as representações comparadas, as hipóteses e os
-                  principais resultados do controle e da classificação de regimes.
+                  principais resultados do controle e da classificação de regimes. Esta é a versão
+                  revisada do pôster, com correções no texto.
                 </p>
               </div>
               <div class="doc-actions">

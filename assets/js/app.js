@@ -68,6 +68,49 @@
     });
   });
 
+  /* ── TCC TABS ─────────────────────────────────────────────── */
+  const tccTabs   = Array.from(document.querySelectorAll('.tcc-tab'));
+  const tccPanels = document.querySelectorAll('.tcc-panel');
+  const tccKeys   = tccTabs.map(t => t.dataset.tab);
+
+  function showTccTab(key, updateHash) {
+    if (!tccKeys.includes(key)) return;
+
+    tccTabs.forEach(t => {
+      const on = t.dataset.tab === key;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    tccPanels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + key));
+
+    // Os PDFs só são carregados quando a aba é aberta pela primeira vez.
+    const panel = document.getElementById('panel-' + key);
+    if (panel) {
+      panel.querySelectorAll('iframe[data-src]').forEach(frame => {
+        if (!frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
+      });
+    }
+
+    // Atualiza o endereço sem disparar a navegação entre páginas.
+    if (updateHash) history.replaceState(null, '', '#' + key);
+  }
+
+  tccTabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => showTccTab(tab.dataset.tab, true));
+    tab.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const step = e.key === 'ArrowRight' ? 1 : -1;
+      const next = tccTabs[(i + step + tccTabs.length) % tccTabs.length];
+      next.focus();
+      showTccTab(next.dataset.tab, true);
+    });
+  });
+
+  // Endereços como #monografia abrem diretamente a aba correspondente.
+  showTccTab(getHash());
+  window.addEventListener('hashchange', () => showTccTab(getHash()));
+
   /* ── NAV SCROLL SHADOW ────────────────────────────────────── */
   window.addEventListener('scroll', () => {
     nav.style.borderBottomColor =
